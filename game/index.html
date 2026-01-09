@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کوڈ ماسٹر - HTML, CSS, JavaScript گیم</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f1f5f9;
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 20px;
+            border: 2px solid #334155;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            color: #38bdf8;
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            text-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: #94a3b8;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        .game-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-box {
+            background: rgba(30, 41, 59, 0.7);
+            padding: 15px 25px;
+            border-radius: 12px;
+            border: 1px solid #475569;
+            min-width: 180px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #22d3ee;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+        }
+        
+        .game-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+        
+        @media (max-width: 1200px) {
+            .game-area {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .code-editors {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .editor-container {
+            background: #0f172a;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #334155;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .editor-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .editor-header {
+            background: #1e293b;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #334155;
+        }
+        
+        .editor-title-area {
+            display: flex;
+            align-items: center;
+        }
+        
+        .editor-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .html .editor-icon {
+            background: linear-gradient(135deg, #e34c26, #f06529);
+            color: white;
+        }
+        
+        .css .editor-icon {
+            background: linear-gradient(135deg, #264de4, #2965f1);
+            color: white;
+        }
+        
+        .js .editor-icon {
+            background: linear-gradient(135deg, #f0db4f, #f7df1e);
+            color: #323330;
+        }
+        
+        .editor-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .char-count {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        textarea {
+            width: 100%;
+            height: 220px;
+            background: #0a0f1c;
+            color: #e2e8f0;
+            border: none;
+            padding: 25px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+        
+        .preview-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 2px solid #334155;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .preview-header {
+            background: #1e293b;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #334155;
+        }
+        
+        .preview-title-area {
+            display: flex;
+            align-items: center;
+        }
+        
+        .preview-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .preview-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        #preview {
+            flex: 1;
+            padding: 30px;
+            background: white;
+            color: black;
+            overflow: auto;
+        }
+        
+        .challenges-section {
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 35px;
+            border: 2px solid #334155;
+        }
+        
+        .section-title {
+            color: #38bdf8;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-left: 15px;
+        }
+        
+        .challenges {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        
+        .challenge-card {
+            background: #1e293b;
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #334155;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .challenge-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: #38bdf8;
+        }
+        
+        .challenge-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+        }
+        
+        .challenge-card.easy::before {
+            background: #10b981;
+        }
+        
+        .challenge-card.medium::before {
+            background: #f59e0b;
+        }
+        
+        .challenge-card.hard::before {
+            background: #ef4444;
+        }
+        
+        .challenge-card h3 {
+            color: #f8fafc;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .challenge-card p {
+            color: #94a3b8;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .challenge-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .challenge-difficulty {
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .easy .challenge-difficulty {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+        
+        .medium .challenge-difficulty {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+        }
+        
+        .hard .challenge-difficulty {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+        
+        .points {
+            color: #fbbf24;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 18px 35px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 200px;
+        }
+        
+        button i {
+            margin-left: 12px;
+        }
+        
+        #runBtn {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+        }
+        
+        #runBtn:hover {
+            background: linear-gradient(135deg, #0da271, #10b981);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.4);
+        }
+        
+        #resetBtn {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+            color: white;
+        }
+        
+        #resetBtn:hover {
+            background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.4);
+        }
+        
+        #hintBtn {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            color: white;
+        }
+        
+        #hintBtn:hover {
+            background: linear-gradient(135deg, #d97706, #f59e0b);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.4);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 25px;
+            color: #94a3b8;
+            font-size: 1rem;
+            border-top: 2px solid #334155;
+        }
+        
+        .highlight {
+            color: #38bdf8;
+            font-weight: bold;
+        }
+        
+        .instructions {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+            border-right: 5px solid #38bdf8;
+        }
+        
+        .instructions h3 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .instructions h3 i {
+            margin-left: 12px;
+        }
+        
+        .instructions ol {
+            padding-right: 25px;
+            line-height: 1.8;
+        }
+        
+        .instructions li {
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #334155;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #38bdf8, #22d3ee);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: #1e293b;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            border: 2px solid #38bdf8;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .modal-title {
+            color: #38bdf8;
+            font-size: 1.8rem;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0;
+            min-width: auto;
+        }
+        
+        .modal-body {
+            color: #cbd5e1;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .hint-text {
+            background: rgba(56, 189, 248, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-right: 3px solid #38bdf8;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .game-area {
+                gap: 15px;
+            }
+            
+            button {
+                min-width: 160px;
+                padding: 15px 25px;
+            }
+            
+            .challenges {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-laptop-code"></i> کوڈ ماسٹر - پروگرامنگ گیم</h1>
+            <p class="subtitle">تین علیحدہ ایڈیٹرز میں HTML، CSS اور JavaScript کوڈ لکھیں، لائیو پیش نظارہ دیکھیں، اور چیلنجز حل کرکے اپنے اسکور کو بڑھائیں!</p>
+            
+            <div class="game-stats">
+                <div class="stat-box">
+                    <span class="stat-value" id="score">0</span>
+                    <span class="stat-label">اسکور</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value" id="level">1</span>
+                    <span class="stat-label">لیول</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value" id="challenges-completed">0</span>
+                    <span class="stat-label">مکمل چیلنجز</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value" id="time-spent">00:00</span>
+                    <span class="stat-label">وقت</span>
+                </div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="levelProgress"></div>
+            </div>
+        </header>
+        
+        <div class="game-area">
+            <div class="code-editors">
+                <div class="editor-container html">
+                    <div class="editor-header">
+                        <div class="editor-title-area">
+                            <div class="editor-icon"><i class="fab fa-html5"></i></div>
+                            <div class="editor-title">HTML کوڈ</div>
+                        </div>
+                        <div class="char-count">حروف: <span id="htmlChars">0</span></div>
+                    </div>
+                    <textarea id="htmlCode" placeholder="یہاں HTML کوڈ لکھیں..."><div class="welcome-box">
+  <h1>خوش آمدید، کوڈر!</h1>
+  <p>یہ آپ کا پہلا HTML، CSS اور JavaScript چیلنج ہے۔</p>
+  <div class="action-area">
+    <button id="actionBtn">کلک کریں</button>
+    <p id="clickCount">کلکس: 0</p>
+  </div>
+  <div class="color-box" id="colorBox"></div>
+</div></textarea>
+                </div>
+                
+                <div class="editor-container css">
+                    <div class="editor-header">
+                        <div class="editor-title-area">
+                            <div class="editor-icon"><i class="fab fa-css3-alt"></i></div>
+                            <div class="editor-title">CSS کوڈ</div>
+                        </div>
+                        <div class="char-count">حروف: <span id="cssChars">0</span></div>
+                    </div>
+                    <textarea id="cssCode" placeholder="یہاں CSS کوڈ لکھیں...">.welcome-box {
+  text-align: center;
+  padding: 40px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  border-radius: 20px;
+  max-width: 700px;
+  margin: 0 auto;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.welcome-box h1 {
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.welcome-box p {
+  font-size: 1.3rem;
+  margin-bottom: 30px;
+  opacity: 0.9;
+}
+
+.action-area {
+  margin: 30px 0;
+}
+
+#actionBtn {
+  padding: 15px 40px;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+#actionBtn:hover {
+  background: #0da271;
+  transform: scale(1.05);
+}
+
+#clickCount {
+  font-size: 1.5rem;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+.color-box {
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  border-radius: 15px;
+  margin-top: 30px;
+  transition: all 0.5s;
+}</textarea>
+                </div>
+                
+                <div class="editor-container js">
+                    <div class="editor-header">
+                        <div class="editor-title-area">
+                            <div class="editor-icon"><i class="fab fa-js-square"></i></div>
+                            <div class="editor-title">JavaScript کوڈ</div>
+                        </div>
+                        <div class="char-count">حروف: <span id="jsChars">0</span></div>
+                    </div>
+                    <textarea id="jsCode" placeholder="یہاں JavaScript کوڈ لکھیں...">// متغیرات
+let clickCount = 0;
+const clickCountElement = document.getElementById('clickCount');
+const actionBtn = document.getElementById('actionBtn');
+const colorBox = document.getElementById('colorBox');
+
+// بٹن پر کلک کا فنکشن
+actionBtn.addEventListener('click', function() {
+  clickCount++;
+  clickCountElement.textContent = `کلکس: ${clickCount}`;
+  
+  // ہر پانچویں کلک پر انعام
+  if (clickCount % 5 === 0) {
+    actionBtn.style.background = '#8b5cf6';
+    setTimeout(() => {
+      actionBtn.style.background = '#10b981';
+    }, 300);
+  }
+  
+  // رنگ تبدیل کریں
+  changeColor();
+});
+
+// رنگ تبدیل کرنے کا فنکشن
+function changeColor() {
+  const colors = ['#f59e0b', '#10b981', '#8b5cf6', '#ef4444', '#38bdf8'];
+  const randomColor = colors[Math.floor(Math.random() * colors.length)];
+  colorBox.style.background = `linear-gradient(90deg, ${randomColor}, ${colors[(colors.indexOf(randomColor) + 1) % colors.length]})`;
+  
+  // ہر دسویں کلک پر خصوصی اثر
+  if (clickCount % 10 === 0) {
+    colorBox.style.transform = 'scale(1.1)';
+    setTimeout(() => {
+      colorBox.style.transform = 'scale(1)';
+    }, 300);
+  }
+}
+
+// پہلے سے رنگ سیٹ کریں
+changeColor();</textarea>
+                </div>
+            </div>
+            
+            <div class="preview-container">
+                <div class="preview-header">
+                    <div class="preview-title-area">
+                        <div class="preview-icon"><i class="fas fa-eye"></i></div>
+                        <div class="preview-title">لائیو پیش نظارہ</div>
+                    </div>
+                    <div class="char-count">آخری اپ ڈیٹ: <span id="lastUpdate">ابھی</span></div>
+                </div>
+                <div id="preview">
+                    <!-- پیش نظارہ یہاں لوڈ ہوگا -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="challenges-section">
+            <h2 class="section-title"><i class="fas fa-medal"></i> کوڈنگ چیلنجز</h2>
+            <p class="subtitle" style="margin-bottom: 25px;">ذیل میں سے کوئی بھی چیلنج منتخب کریں اور اسے حل کرنے کے لیے کوڈ لکھیں۔ ہر چیلنج کے حل پر آپ کو پوائنٹس ملیں گے!</p>
+            
+            <div class="challenges">
+                <div class="challenge-card easy" onclick="loadChallenge(1)">
+                    <h3>ذاتی پروفائل کارڈ</h3>
+                    <p>ایک خوبصورت پروفائل کارڈ بنائیں جس میں نام، تصویر، تفصیل اور سوشل میڈیا لنکس ہوں۔</p>
+                    <div class="challenge-footer">
+                        <div class="challenge-difficulty">آسان</div>
+                        <div class="points">+10 پوائنٹس</div>
+                    </div>
+                </div>
+                
+                <div class="challenge-card medium" onclick="loadChallenge(2)">
+                    <h3>فہرست کام ایپ</h3>
+                    <p>ایک مکمل فہرست کام ایپ بنائیں جہاں صارف کام شامل، حذف اور مکمل کر سکے۔</p>
+                    <div class="challenge-footer">
+                        <div class="challenge-difficulty">درمیانہ</div>
+                        <div class="points">+20 پوائنٹس</div>
+                    </div>
+                </div>
+                
+                <div class="challenge-card medium" onclick="loadChallenge(3)">
+                    <h3>کیلکولیٹر ایپلیکیشن</h3>
+                    <p>ایسا کیلکولیٹر بنائیں جو بنیادی ریاضی کے عمل (جمع، تفریق، ضرب، تقسیم) کر سکے۔</p>
+                    <div class="challenge-footer">
+                        <div class="challenge-difficulty">درمیانہ</div>
+                        <div class="points">+25 پوائنٹس</div>
+                    </div>
+                </div>
+                
+                <div class="challenge-card hard" onclick="loadChallenge(4)">
+                    <h3>میموری میچنگ گیم</h3>
+                    <p>ایک میموری گیم بنائیں جہاں صارف کارڈز کو پلٹا کر ملتے جلتے جوڑے تلاش کرے۔</p>
+                    <div class="challenge-footer">
+                        <div class="challenge-difficulty">مشکل</div>
+                        <div class="points">+40 پوائنٹس</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <h3><i class="fas fa-graduation-cap"></i> گیم کھیلنے کا طریقہ:</h3>
+                <ol>
+                    <li>اپنا کوڈ HTML، CSS اور JavaScript ایڈیٹرز میں لکھیں</li>
+                    <li>"کوڈ چلائیں" بٹن دبائیں تاکہ نتیجہ دیکھ سکیں</li>
+                    <li>اوپر دیے گئے چیلنجز میں سے کوئی منتخب کریں اور اسے حل کرنے کی کوشش کریں</li>
+                    <li>ہدایت حاصل کرنے کے لیے "ہدایت دکھائیں" بٹن استعمال کریں</li>
+                    <li>چیلنج حل کرنے پر آپ کے اسکور میں اضافہ ہوگا</li>
+                    <li>"کوڈ ری سیٹ کریں" بٹن سے ڈیفالٹ کوڈ پر واپس جائیں</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="runBtn"><i class="fas fa-play-circle"></i> کوڈ چلائیں</button>
+            <button id="hintBtn"><i class="fas fa-lightbulb"></i> ہدایت دکھائیں</button>
+            <button id="resetBtn"><i class="fas fa-redo-alt"></i> کوڈ ری سیٹ کریں</button>
+        </div>
+        
+        <footer>
+            <p>یہ گیم بنایا گیا ہے <span class="highlight">HTML، CSS اور JavaScript</span> کے ذریعے | کوڈ لکھنے اور سیکھنے کا لطف اٹھائیں!</p>
+            <p style="margin-top: 10px;">کاپی رائٹ © 2023 کوڈ ماسٹر گیم. تمام حقوق محفوظ ہیں.</p>
+        </footer>
+    </div>
+
+    <!-- ہدایت موڈل -->
+    <div class="modal" id="hintModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-lightbulb"></i> چیلنج ہدایت</h3>
+                <button class="close-modal" id="closeHintModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="hintContent">
+                    <p>ہدایت دکھانے کے لیے اوپر سے کوئی چیلنج منتخب کریں۔</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // عناصر کو حاصل کریں
+        const htmlCode = document.getElementById('htmlCode');
+        const cssCode = document.getElementById('cssCode');
+        const jsCode = document.getElementById('jsCode');
+        const preview = document.getElementById('preview');
+        const runBtn = document.getElementById('runBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const hintBtn = document.getElementById('hintBtn');
+        const hintModal = document.getElementById('hintModal');
+        const closeHintModal = document.getElementById('closeHintModal');
+        const hintContent = document.getElementById('hintContent');
+        
+        // گیم اسٹیٹس عناصر
+        const scoreElement = document.getElementById('score');
+        const levelElement = document.getElementById('level');
+        const challengesCompletedElement = document.getElementById('challenges-completed');
+        const timeSpentElement = document.getElementById('time-spent');
+        const levelProgressElement = document.getElementById('levelProgress');
+        const lastUpdateElement = document.getElementById('lastUpdate');
+        const htmlCharsElement = document.getElementById('htmlChars');
+        const cssCharsElement = document.getElementById('cssChars');
+        const jsCharsElement = document.getElementById('jsChars');
+        
+        // ڈیفالٹ کوڈ
+        const defaultHTML = htmlCode.value;
+        const defaultCSS = cssCode.value;
+        const defaultJS = jsCode.value;
+        
+        // گیم اسٹیٹ
+        let gameState = {
+            score: 0,
+            level: 1,
+            challengesCompleted: 0,
+            startTime: new Date(),
+            lastUpdateTime: new Date(),
+            currentChallenge: 0
+        };
+        
+        // وقت اپڈیٹ کرنے کا فنکشن
+        function updateTime() {
+            const now = new Date();
+            const diff = Math.floor((now - gameState.startTime) / 1000);
+            const minutes = Math.floor(diff / 60);
+            const seconds = diff % 60;
+            timeSpentElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // آخری اپ ڈیٹ کا وقت
+            const lastUpdateDiff = Math.floor((now - gameState.lastUpdateTime) / 1000);
+            if (lastUpdateDiff < 10) {
+                lastUpdateElement.textContent = "ابھی";
+            } else if (lastUpdateDiff < 60) {
+                lastUpdateElement.textContent = `${lastUpdateDiff} سیکنڈ پہلے`;
+            } else {
+                lastUpdateElement.textContent = `${Math.floor(lastUpdateDiff / 60)} منٹ پہلے`;
+            }
+        }
+        
+        // حروف شمار کرنے کا فنکشن
+        function updateCharCounts() {
+            htmlCharsElement.textContent = htmlCode.value.length;
+            cssCharsElement.textContent = cssCode.value.length;
+            jsCharsElement.textContent = jsCode.value.length;
+        }
+        
+        // پیش نظارہ اپڈیٹ کرنے کا فنکشن
+        function updatePreview() {
+            const html = htmlCode.value;
+            const css = `<style>${cssCode.value}</style>`;
+            const js = `<script>${jsCode.value}<\/script>`;
+            
+            preview.innerHTML = html + css + js;
+            
+            // آخری اپ ڈیٹ کا وقت ریکارڈ کریں
+            gameState.lastUpdateTime = new Date();
+            updateTime();
+            
+            // اسکور میں اضافہ کریں (ہر اپ ڈیٹ پر 1 پوائنٹ)
+            gameState.score += 1;
+            scoreElement.textContent = gameState.score;
+            
+            // لیول اپڈیٹ کریں
+            if (gameState.score >= gameState.level * 100) {
+                gameState.level += 1;
+                levelElement.textContent = gameState.level;
+                
+                // ترقی بار اپڈیٹ کریں
+                const progress = (gameState.score % 100) / 100 * 100;
+                levelProgressElement.style.width = `${progress}%`;
+            }
+        }
+        
+        // چیلنج لوڈ کرنے کا فنکشن
+        function loadChallenge(challengeNumber) {
+            let html = '', css = '', js = '';
+            let hint = '';
+            
+            gameState.currentChallenge = challengeNumber;
+            
+            switch(challengeNumber) {
+                case 1: // پروفائل کارڈ
+                    html = `<div class="profile-card">
+  <div class="profile-header">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="تصویر">
+    <h1>احمد رضا</h1>
+    <p>ویب ڈویلپر</p>
+  </div>
+  <div class="profile-details">
+    <p><i class="fas fa-map-marker-alt"></i> لاہور، پاکستان</p>
+    <p><i class="fas fa-envelope"></i> ahmed@example.com</p>
+    <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+  </div>
+  <div class="profile-skills">
+    <h3>مہارتیں</h3>
+    <div class="skills">
+      <span class="skill">HTML</span>
+      <span class="skill">CSS</span>
+      <span class="skill">JavaScript</span>
+      <span class="skill">React</span>
+    </div>
+  </div>
+  <div class="profile-social">
+    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+  </div>
+</div>`;
+                    
+                    css = `.profile-card {
+  max-width: 400px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.
