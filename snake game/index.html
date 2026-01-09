@@ -3,15 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Classic Snake Game</title>
+    <title>Snake Game</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1><i class="fas fa-snake"></i> Classic Snake Game</h1>
-            <p class="subtitle">Eat the food, grow longer, avoid walls and yourself!</p>
+            <h1><i class="fas fa-snake"></i> Snake Game</h1>
         </header>
         
         <div class="game-area">
@@ -54,7 +52,6 @@
                 </div>
                 <div id="game-start" class="game-start">
                     <h2>Ready to Play?</h2>
-                    <p>Use arrow keys or on-screen buttons to control the snake</p>
                     <button id="start-game-btn" class="btn start-btn"><i class="fas fa-play-circle"></i> Start Game</button>
                 </div>
             </div>
@@ -69,22 +66,6 @@
                     <button class="control-btn" id="right-btn"><i class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
-            
-            <div class="instructions">
-                <h3><i class="fas fa-info-circle"></i> How to Play</h3>
-                <ul>
-                    <li>Use <strong>Arrow Keys</strong> or <strong>On-Screen Buttons</strong> to control the snake</li>
-                    <li>Eat the <span class="food-sample"></span> red food to grow and earn points</li>
-                    <li>Avoid hitting the walls or the snake's own body</li>
-                    <li>Each food gives you <strong>10 points</strong></li>
-                    <li>Speed increases slightly every 5 foods you eat</li>
-                </ul>
-            </div>
-        </div>
-        
-        <footer>
-            <p>Created with HTML, CSS, and JavaScript | Snake Game</p>
-        </footer>
     </div>
 
     <script src="script.js"></script>
