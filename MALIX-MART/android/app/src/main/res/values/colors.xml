@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="gold_primary">#F5C518</color>
+    <color name="gold_dark">#D4A911</color>
+    <color name="bg_dark">#0A0A0A</color>
+    <color name="card_dark">#121212</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>
