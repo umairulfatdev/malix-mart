@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --malix-bg: #090909;
+  --malix-panel: #121212;
+  --malix-gold: #d5ad5b;
+  --malix-gold-light: #f0d18a;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--malix-bg); color: #f5f5f5; }
+button, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: rgba(213,173,91,.35); color: white; }
+
+.malix-home { min-height: 100vh; overflow: hidden; background: radial-gradient(ellipse at 50% 0%, rgba(173,130,49,.07), transparent 38%), #090909; }
+.malix-hero { position: relative; overflow: hidden; border: 1px solid rgba(213,173,91,.24); border-radius: 26px; background: linear-gradient(115deg,#111 0%,#090909 58%,#17130c 100%); box-shadow: 0 24px 80px rgba(0,0,0,.3), inset 0 1px rgba(255,255,255,.035); }
+.malix-hero:after { position:absolute; inset:0; content:""; pointer-events:none; opacity:.12; background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px); background-size:48px 48px; mask-image:linear-gradient(90deg,black,transparent 85%); }
+.malix-hero-glow { position:absolute; width:420px; height:420px; right:5%; top:0; border-radius:50%; background:rgba(194,151,65,.12); filter:blur(100px); }
+.malix-eyebrow,.malix-section-kicker { display:inline-flex; align-items:center; gap:9px; color:#d5ad5b; font-size:10px; font-weight:700; letter-spacing:.25em; }
+.malix-eyebrow span { width:22px; height:1px; background:#d5ad5b; }
+.malix-gold-text { background:linear-gradient(100deg,#f3d997,#c99b47 55%,#f2d58f); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.malix-button-primary,.malix-button-secondary { display:inline-flex; min-height:46px; align-items:center; justify-content:center; gap:18px; border-radius:999px; padding:0 22px; font-size:12px; font-weight:700; transition:transform .2s ease,border-color .2s ease,background .2s ease; }
+.malix-button-primary { color:#15110a; background:linear-gradient(110deg,#f0d18a,#c99a43); box-shadow:0 8px 28px rgba(201,154,67,.16); }
+.malix-button-primary:hover { transform:translateY(-2px); box-shadow:0 12px 32px rgba(201,154,67,.25); }
+.malix-button-secondary { border:1px solid rgba(213,173,91,.32); color:#e8d6b0; background:rgba(255,255,255,.025); }
+.malix-button-secondary:hover { border-color:#d5ad5b; background:rgba(213,173,91,.08); }
+.malix-benefit { display:flex; min-height:76px; align-items:center; gap:13px; border:1px solid rgba(255,255,255,.065); border-radius:14px; background:linear-gradient(145deg,#141414,#0e0e0e); padding:13px; }
+.malix-benefit-icon { display:grid; width:38px; height:38px; flex:none; place-items:center; border:1px solid rgba(213,173,91,.28); border-radius:12px; color:#e1bd70; font-size:19px; }
+.malix-section-title { margin-top:8px; color:#f5f5f5; font-size:clamp(22px,3vw,30px); font-weight:750; letter-spacing:-.035em; }
+.malix-text-link { color:#dfbb72; font-size:12px; font-weight:650; white-space:nowrap; }
+.malix-text-link span { margin-left:5px; transition:margin .2s; }
+.malix-text-link:hover span { margin-left:10px; }
+.malix-category { min-width:0; }
+.malix-category>div { border:1px solid rgba(255,255,255,.06); transition:border-color .2s,background .2s; }
+.malix-category:hover>div { border-color:rgba(213,173,91,.45); background:#201b12; }
+.malix-product-card { overflow:hidden; border:1px solid rgba(255,255,255,.075); border-radius:17px; background:linear-gradient(145deg,#151515,#101010); transition:transform .25s,border-color .25s,box-shadow .25s; }
+.malix-product-card:hover { transform:translateY(-4px); border-color:rgba(213,173,91,.45); box-shadow:0 16px 36px rgba(0,0,0,.28); }
+.malix-add-button { display:flex; width:100%; min-height:39px; align-items:center; justify-content:space-between; border:1px solid rgba(213,173,91,.32); border-radius:10px; padding:0 12px; color:#e8c779; font-size:11px; font-weight:700; transition:background .2s,color .2s; }
+.malix-add-button:hover { color:#111; background:#d5ad5b; }
+.malix-empty { display:flex; min-height:180px; flex-direction:column; align-items:center; justify-content:center; border:1px dashed rgba(213,173,91,.2); border-radius:18px; background:#111; text-align:center; }
+.malix-join-banner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px; border:1px solid rgba(213,173,91,.25); border-radius:22px; background:radial-gradient(ellipse at 90% 50%,rgba(192,145,54,.12),transparent 45%),linear-gradient(110deg,#171717,#101010); padding:28px; }
+@media (max-width:640px) {
+  .malix-hero { border-radius:19px; }
+  .malix-join-banner { padding:22px; }
+  .malix-benefit { gap:9px; padding:10px; }
+  .malix-benefit-icon { width:32px; height:32px; border-radius:10px; font-size:16px; }
+}

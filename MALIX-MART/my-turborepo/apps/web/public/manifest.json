@@ -1,0 +1,21 @@
+{
+  "short_name": "MALIX",
+  "name": "MALIX MART — Pakistan's Premium Marketplace",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/logo.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#0a0a0a",
+  "theme_color": "#f5c518",
+  "display": "standalone",
+  "orientation": "portrait"
+}

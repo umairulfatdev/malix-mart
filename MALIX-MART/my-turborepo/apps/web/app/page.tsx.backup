@@ -1,0 +1,169 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+export default function Home() {
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    fetch('/api/products')
+      .then((res) => res.json())
+      .then((data) => setProducts(data))
+      .catch((err) => console.error(err));
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[#0a0a0a] text-white font-sans">
+      
+      {/* 1. HERO BANNER (Exact Design Ke Mutabiq) */}
+      <section className="container mx-auto px-4 py-6">
+        <div className="bg-[#0a0a0a] border border-[#f5c518]/30 rounded-2xl overflow-hidden flex flex-col md:flex-row relative">
+          
+          {/* Left Sidebar Categories (Desktop Only) */}
+          <div className="hidden md:block w-64 bg-[#121212] border-r border-[#1f1f1f] py-4">
+            <div className="bg-[#f5c518] text-black font-bold px-4 py-2 mb-2 flex items-center gap-2 cursor-pointer rounded-r-full w-[90%]">
+              <span>☰</span> All Categories
+            </div>
+            <ul className="space-y-1">
+              {["Electronics", "Fashion & Clothing", "Home & Living", "Beauty & Health", "Sports & Fitness", "Toys & Games", "Books & Stationery"].map((cat) => (
+                <li key={cat}>
+                  <Link href={`/category/${cat}`} className="flex items-center justify-between px-4 py-2 text-sm text-[#a1a1aa] hover:text-[#f5c518] hover:bg-[#1f1f1f] transition">
+                    <span className="flex items-center gap-3">
+                      <span className="text-lg">📦</span> {cat}
+                    </span>
+                    <span className="text-xs">›</span>
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/category/all" className="flex items-center gap-3 px-4 py-2 text-sm text-[#f5c518] font-semibold hover:bg-[#1f1f1f] transition">
+                  <span className="text-lg">➕</span> More Categories
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Right Main Banner */}
+          <div className="flex-1 relative p-8 md:p-12 flex items-center bg-gradient-to-r from-black to-[#1a1a1a]">
+            {/* Background Glow */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-2xl bg-[#f5c518]/10 blur-[100px] rounded-full pointer-events-none"></div>
+
+            <div className="z-10 w-full flex flex-col md:flex-row items-center justify-between">
+              <div className="max-w-lg text-center md:text-left mb-8 md:mb-0">
+                
+                <div className="mb-4">
+                  <img src="/logo.png" alt="MALIX" className="h-20 md:h-28 w-auto object-contain drop-shadow-[0_0_15px_rgba(245,197,24,0.5)] mx-auto md:mx-0" />
+                </div>
+
+                <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-2 leading-tight">
+                  Big Shopping <br/>
+                  <span className="text-[#f5c518]">Big Savings!</span>
+                </h1>
+                <p className="text-[#a1a1aa] mb-6">Premium Quality Products at Unbeatable Prices</p>
+                <Link href="/category/all" className="inline-block bg-[#f5c518] text-black font-bold py-3 px-8 rounded-full hover:bg-[#d4a911] transition shadow-[0_0_20px_rgba(245,197,24,0.3)]">
+                  Shop Now →
+                </Link>
+              </div>
+              
+              {/* Right Side Image (Ab yahan aapki hero-banner.png lagegi) */}
+              <div className="relative w-full md:w-1/2 h-64 md:h-80 flex justify-center items-end">
+                <img 
+                  src="/hero-banner.png" 
+                  alt="MALIX Hero Products" 
+                  className="w-full h-full object-contain object-bottom drop-shadow-[0_0_20px_rgba(245,197,24,0.3)]"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. FEATURES BAR */}
+      <section className="container mx-auto px-4 py-4 mb-4">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 bg-[#121212] p-4 rounded-xl border border-[#1f1f1f]">
+          {[
+            { icon: "🛡️", title: "100% Secure", sub: "Shopping" },
+            { icon: "🚚", title: "Free Delivery", sub: "All Over Pakistan" },
+            { icon: "🔄", title: "Easy Returns", sub: "Within 7 Days" },
+            { icon: "🎧", title: "24/7 Support", sub: "Live Chat" },
+            { icon: "🎁", title: "Special Offers", sub: "& Discounts" },
+          ].map((item, idx) => (
+            <div key={idx} className="flex items-center gap-3">
+              <span className="text-3xl text-[#f5c518]">{item.icon}</span>
+              <div>
+                <h4 className="font-bold text-white text-sm">{item.title}</h4>
+                <p className="text-[#a1a1aa] text-xs">{item.sub}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. MAIN CONTENT (Sidebar + Products) */}
+      <section className="container mx-auto px-4 py-6 mb-16">
+        <div className="flex flex-col lg:flex-row gap-6">
+          
+          {/* Left Sidebar - Join MALIX */}
+          <div className="w-full lg:w-64 flex flex-col gap-4">
+            <div className="bg-gradient-to-b from-[#f5c518] to-[#b38f11] p-6 rounded-2xl text-black text-center relative overflow-hidden h-72 flex flex-col items-center justify-center">
+              <img src="/logo.png" alt="MALIX" className="h-16 object-contain mb-2 drop-shadow-md" />
+              <p className="text-sm font-bold mb-4">Get Exclusive Deals & Early Access!</p>
+              <button className="bg-black text-[#f5c518] font-bold py-2 px-6 rounded-full hover:scale-105 transition z-10">Join Now →</button>
+              <img src="/logo.png" alt="Bag" className="absolute -bottom-4 -right-4 w-32 opacity-20" />
+            </div>
+          </div>
+
+          {/* Right - Featured Products */}
+          <div className="flex-1">
+            <div className="flex justify-between items-center mb-4">
+              <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+                <span className="text-[#f5c518]">⭐</span> Featured Products
+              </h2>
+              <Link href="/category/all" className="text-[#f5c518] hover:underline text-sm font-medium border border-[#f5c518] px-4 py-1 rounded-full">
+                View All →
+              </Link>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {products.length === 0 ? (
+                <div className="col-span-full text-center py-10 bg-[#121212] rounded-xl border border-[#1f1f1f]">
+                  <p className="text-[#a1a1aa]">No products found. Add products from <Link href="/admin/add-product" className="text-[#f5c518] underline">Admin Panel</Link>.</p>
+                </div>
+              ) : (
+                products.slice(0, 4).map((product: any) => (
+                  <div key={product.id} className="bg-[#121212] rounded-xl border border-[#1f1f1f] overflow-hidden hover:border-[#f5c518] transition group relative flex flex-col">
+                    <span className="absolute top-3 left-3 bg-[#f5c518] text-black text-xs font-bold px-2 py-1 rounded z-10">-20%</span>
+                    <button className="absolute top-3 right-3 text-white hover:text-[#f5c518] z-10">♡</button>
+                    <div className="h-48 bg-[#1f1f1f] relative flex items-center justify-center overflow-hidden">
+                      {product.imageUrl ? (
+                        <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+                      ) : (
+                        <span className="text-sm text-[#a1a1aa]">No Image</span>
+                      )}
+                    </div>
+                    <div className="p-4 flex flex-col flex-grow">
+                      <h3 className="text-sm font-semibold text-white mb-1 truncate">{product.name}</h3>
+                      <div className="flex text-[#f5c518] text-xs mb-2">★★★★★ <span className="text-[#a1a1aa] ml-1">(4.5)</span></div>
+                      <div className="mt-auto">
+                        <div className="flex items-center gap-2 mb-3">
+                          <span className="text-lg font-bold text-[#f5c518]">Rs. {product.price}</span>
+                          {product.originalPrice && (
+                            <span className="text-xs text-[#a1a1aa] line-through">Rs. {product.originalPrice}</span>
+                          )}
+                        </div>
+                        <button className="w-full bg-[#f5c518] text-black font-bold py-2 rounded-lg hover:bg-[#d4a911] transition flex items-center justify-center gap-2 text-sm">
+                          🛒 Add to Cart
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  );
+}

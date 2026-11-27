@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MALIX MART</string>
+    <string name="web_url">http://10.0.2.2:3000</string>
+    <string name="error_offline">Internet connection not available. Please check your network and try again.</string>
+</resources>
