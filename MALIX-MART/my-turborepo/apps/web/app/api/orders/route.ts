@@ -46,7 +46,7 @@ export async function POST(request: Request) {
       quantities.set(item.productId, (quantities.get(item.productId) || 0) + item.quantity);
     }
 
-    const order = await prisma.$transaction(async (tx) => {
+    const order = await prisma.$transaction(async (tx: any) => {
       if (userId) {
         const user = await tx.user.findUnique({ where: { id: userId }, select: { id: true } });
         if (!user) throw new Error("ACCOUNT_NOT_FOUND");
@@ -54,7 +54,7 @@ export async function POST(request: Request) {
       const products = await tx.product.findMany({ where: { id: { in: [...quantities.keys()] }, isApproved: true } });
       if (products.length !== quantities.size) throw new Error("PRODUCT_UNAVAILABLE");
       let totalAmount = 0;
-      const orderItems = products.map((product) => {
+      const orderItems = products.map((product: any) => {
         const quantity = quantities.get(product.id)!;
         if (!Number.isFinite(product.price) || product.price < 0) throw new Error("INVALID_PRODUCT_PRICE");
         if (product.stock < quantity) throw new Error(`OUT_OF_STOCK:${product.name}`);

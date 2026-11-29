@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     const user = await prisma.user.findUnique({ where: { id: userId }, select: { id: true, role: true } });
     if (!user) return NextResponse.json({ error: "Account not found. Please sign in again." }, { status: 404 });
     if (user.role === "ADMIN") return NextResponse.json({ error: "Admin account seller profile create nahi kar sakta." }, { status: 403 });
-    const seller = await prisma.$transaction(async tx => {
+    const seller = await prisma.$transaction(async (tx: any) => {
       const profile = await tx.seller.upsert({ where: { userId }, create: { userId, storeName, description: description || null, isApproved: false }, update: { storeName, description: description || null } });
       await tx.user.update({ where: { id: userId }, data: { role: "SELLER" } });
       return tx.seller.findUnique({ where: { id: profile.id }, include: { products: { select: { id: true, name: true, price: true, stock: true, isApproved: true } } } });

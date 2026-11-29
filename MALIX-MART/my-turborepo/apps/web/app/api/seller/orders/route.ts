@@ -21,9 +21,9 @@ export async function GET(request: Request) {
       orderBy: { createdAt: "desc" },
     });
 
-    const sellerOrders = orders.map((order) => {
-      const items = order.items.filter((item) => item.product.sellerId === seller.id).map(({ product, ...item }) => ({ ...item, imageUrl: product.imageUrl, category: product.category }));
-      const sellerSubtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const sellerOrders = orders.map((order: any) => {
+      const items = order.items.filter((item: any) => item.product.sellerId === seller.id).map(({ product, ...item }: any) => ({ ...item, imageUrl: product.imageUrl, category: product.category }));
+      const sellerSubtotal = items.reduce((sum: number, item: any) => sum + item.price * item.quantity, 0);
       return {
         id: order.id, customerName: order.customerName, customerPhone: order.customerPhone,
         address: order.address, city: order.city, paymentMethod: order.paymentMethod,
